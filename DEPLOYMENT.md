@@ -29,15 +29,31 @@ Set `NEXT_PUBLIC_SITE_URL` to the final Vercel or custom-domain URL.
 
 ## 3. Vercel Project Settings
 
-Deploy from the repository root that contains `vercel.json`.
+Use one of these setups. Do not mix the Root Directory from one setup with the Output Directory from the other.
 
-The included `vercel.json` uses:
+### Recommended: repository root
+
+Set Vercel's Root Directory to the repository root, the folder that contains the top-level `package.json`, `pnpm-lock.yaml`, and `vercel.json`.
+
+The root `vercel.json` uses:
 
 ```text
 Install Command: pnpm install --frozen-lockfile
 Build Command: pnpm --filter @workspace/web run build
 Output Directory: apps/web/.next
 ```
+
+### Alternative: `apps/web` root
+
+If Vercel's Root Directory is set to `apps/web`, use the `apps/web/vercel.json` settings:
+
+```text
+Install Command: cd ../.. && pnpm install --frozen-lockfile
+Build Command: cd ../.. && pnpm --filter @workspace/web run build
+Output Directory: .next
+```
+
+The error `apps/web/apps/web/.next was not found` means Vercel is using `apps/web` as the Root Directory while the Output Directory is still set to `apps/web/.next`. Change the Output Directory to `.next`, or switch the Root Directory back to the repository root.
 
 ## 4. Admin Setup
 

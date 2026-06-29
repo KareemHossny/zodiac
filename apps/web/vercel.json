@@ -1,0 +1,7 @@
+{
+  "framework": "nextjs",
+  "installCommand": "cd ../.. && pnpm install --frozen-lockfile",
+  "buildCommand": "cd ../.. && pnpm --filter @workspace/web run build",
+  "devCommand": "cd ../.. && pnpm --filter @workspace/web run dev",
+  "outputDirectory": ".next"
+}
