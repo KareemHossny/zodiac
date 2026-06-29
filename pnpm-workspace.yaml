@@ -1,0 +1,37 @@
+# Production workspace for the standalone Next.js + Supabase app.
+minimumReleaseAge: 1440
+
+minimumReleaseAgeExclude:
+  - '@supabase/*'
+  - next
+
+packages:
+  - apps/*
+
+catalog:
+  '@tanstack/react-query': ^5.90.21
+  '@types/node': ^25.3.3
+  '@types/react': ^19.2.0
+  '@types/react-dom': ^19.2.0
+  class-variance-authority: ^0.7.1
+  clsx: ^2.1.1
+  framer-motion: ^12.23.24
+  lucide-react: ^0.545.0
+  react: 19.1.0
+  react-dom: 19.1.0
+  tailwind-merge: ^3.3.1
+  tailwindcss: ^4.1.14
+  zod: ^3.25.76
+
+autoInstallPeers: false
+strictDepBuilds: false
+
+onlyBuiltDependencies:
+  - '@swc/core'
+  - esbuild
+  - sharp
+  - unrs-resolver
+
+allowBuilds:
+  sharp: set this to true or false
+  unrs-resolver: set this to true or false
